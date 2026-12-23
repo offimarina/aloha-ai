@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALOHA.AI – AI служител, който поема клиентите ви 24/7</title>
+<meta name="description" content="AI асистент, който вдига телефона вместо вас 24/7, говори естествен български и отговаря като най-добрия ви служител.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1730;--bg2:#122447;--ink:#f3f6fc;--muted:#aebcd3;--accent:#ffd13d;--accent-ink:#0b1730;--violet:#54c9ef;--cyan:#54c9ef;--pink:#d392e9;--card:#122447;--line:#2b3b58;--ok:#ffd13d;--bad:#ff7a8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20% -10% auto;height:900px;background:radial-gradient(600px 400px at 20% 20%,rgba(84,201,239,.28),transparent 70%),radial-gradient(500px 380px at 85% 10%,rgba(255,209,61,.13),transparent 70%);pointer-events:none;z-index:-1}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{padding:20px 0;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(11,23,48,.75);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Manrope,sans-serif;font-weight:800;font-size:21px;letter-spacing:-.5px}
+.logo span{color:var(--accent)}
+.hero{padding:56px 0 40px;text-align:center}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,209,61,.08);border:1px solid rgba(255,209,61,.3);border-radius:99px;padding:7px 16px;font-size:13.5px;color:var(--accent);margin-bottom:22px;font-weight:700;letter-spacing:.2px}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);font-size:0;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1,h2,h3{font-family:Manrope,sans-serif}
+h1{font-size:clamp(30px,5.4vw,60px);line-height:1.08;letter-spacing:-2px;font-weight:700;max-width:960px;margin:0 auto 20px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--cyan),#799bf1,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(16px,2.1vw,19px);color:var(--muted);max-width:700px;margin:0 auto 34px}
+.video{position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0b1730;border:1px solid var(--line);box-shadow:0 0 0 1px rgba(255,209,61,.12),0 40px 120px -30px rgba(84,201,239,.55)}
+.video .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;background:radial-gradient(circle at 50% 120%,rgba(84,201,239,.45),transparent 60%),#0b1730}
+.wave{display:flex;gap:5px;align-items:center;height:60px;margin-bottom:22px}
+.wave i{width:5px;border-radius:4px;background:var(--accent);animation:w 1.1s ease-in-out infinite;opacity:.9}
+@keyframes w{0%,100%{height:10px}50%{height:58px}}
+.play{width:78px;height:78px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 0 0 14px rgba(255,209,61,.12),0 0 40px rgba(255,209,61,.5);cursor:pointer}
+.play:after{content:"";border-left:24px solid var(--accent-ink);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.video .ph b{font-family:Manrope,sans-serif;font-weight:600}
+.video .ph p{color:var(--muted);font-size:15px;margin-top:6px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:800;font-size:17px;padding:17px 30px;border-radius:14px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 10px 40px -10px rgba(255,209,61,.6)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(255,209,61,.8)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.22);box-shadow:none}
+.btn.alt:hover{border-color:var(--accent);color:var(--accent)}
+.cta-row{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+section{padding:70px 0}
+section.alt{background:linear-gradient(180deg,transparent,rgba(84,201,239,.06) 30%,rgba(84,201,239,.06) 70%,transparent)}
+h2{font-size:clamp(24px,3.6vw,40px);letter-spacing:-1.2px;line-height:1.15;text-align:center;margin-bottom:14px;font-weight:700}
+.lead{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 40px;font-size:17.5px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(255,209,61,.35);transform:translateY(-3px)}
+.card h3{font-size:17px;margin-bottom:8px;font-weight:600}
+.card p{color:var(--muted);font-size:15px}
+.ico{font-size:26px;margin-bottom:14px;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,209,61,.08);border:1px solid rgba(255,209,61,.2)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compare .card.bad{border-color:rgba(255,95,109,.25);background:rgba(255,95,109,.04)}
+.compare .card.good{border-color:rgba(255,209,61,.35);background:rgba(255,209,61,.05)}
+.compare .card:hover{transform:none}
+.compare ul{list-style:none;margin-top:12px}
+.compare li{padding:8px 0;font-size:15.5px;border-bottom:1px solid var(--line)}
+.compare li:last-child{border:0}
+.compare .bad li{color:#d9b3b7}
+.chat{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.b{padding:13px 17px;border-radius:18px;max-width:85%;font-size:15.5px}
+.b.c{background:rgba(255,255,255,.06);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.b.a{background:linear-gradient(135deg,#2f6fd6,#799bf1);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;box-shadow:0 10px 30px -10px rgba(84,201,239,.7)}
+.b small{display:block;font-size:11px;opacity:.75;margin-bottom:3px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:64px}
+.steps .card:before{counter-increment:s;content:"0" counter(s);position:absolute;top:22px;left:26px;font-family:Manrope,sans-serif;font-weight:700;font-size:22px;color:var(--accent)}
+.prices{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));align-items:stretch}
+.price{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column}
+.price.hot{border:1px solid var(--accent);position:relative;background:linear-gradient(180deg,rgba(255,209,61,.08),rgba(255,209,61,.01));box-shadow:0 30px 80px -30px rgba(255,209,61,.45)}
+.price.hot:before{content:"Най-избиран";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;padding:5px 14px;border-radius:99px}
+.price h3{font-size:20px;font-weight:600}
+.price .for{color:var(--muted);font-size:14px;margin:6px 0 18px;min-height:42px}
+.amount{font-family:Manrope,sans-serif;font-size:42px;font-weight:700;letter-spacing:-1.5px}
+.amount span{font-family:Manrope,sans-serif;font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+.price ul{list-style:none;margin:20px 0 24px;flex:1}
+.price li{padding:7px 0 7px 28px;position:relative;font-size:15px}
+.price li:before{content:"";position:absolute;left:0;top:12px;width:16px;height:16px;border-radius:50%;background:rgba(255,209,61,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%23ffd13d' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.price .btn{text-align:center;font-size:16px}
+.mega{margin-top:22px;border-radius:24px;padding:34px 30px;background:radial-gradient(500px 300px at 0% 0%,rgba(84,201,239,.35),transparent 70%),radial-gradient(400px 260px at 100% 100%,rgba(255,209,61,.15),transparent 70%),#122447;border:1px solid rgba(84,201,239,.5)}
+.mega .row{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+.mega h3{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.mega p.d{color:var(--muted);margin:10px 0 16px}
+.mega .badge{display:inline-block;background:linear-gradient(100deg,var(--cyan),var(--pink));color:#0b1730;font-size:12px;font-weight:800;padding:5px 12px;border-radius:99px;margin-bottom:14px;letter-spacing:.4px}
+.mega ul{list-style:none}
+.mega li{padding:7px 0 7px 28px;position:relative;font-size:15px}
+.mega li:before{content:"";position:absolute;left:0;top:12px;width:16px;height:16px;border-radius:50%;background:rgba(84,201,239,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%2354c9ef' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 auto 10px;max-width:780px}
+.faq details[open]{border-color:rgba(255,209,61,.35)}
+.faq summary{font-weight:700;cursor:pointer;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px}
+.final{border-radius:28px;padding:60px 24px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(255,209,61,.18),transparent 70%),linear-gradient(135deg,#172c51,#0b1730);border:1px solid rgba(255,209,61,.25)}
+footer{padding:30px 0 50px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:rgba(3,3,8,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.on{display:flex}
+.box{background:#122447;border:1px solid var(--line);border-radius:22px;max-width:460px;width:100%;padding:28px;max-height:94vh;overflow:auto;box-shadow:0 40px 100px -20px rgba(84,201,239,.5)}
+.box h3{font-size:20px;margin-bottom:6px;font-weight:700}
+.box .muted{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.box label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:#cfd0dd}
+.box input,.box select,.box textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:rgba(255,255,255,.04);color:var(--ink)}
+.box input:focus,.box select:focus{outline:none;border-color:var(--accent)}
+.box select option{background:#122447}
+.box .btn{width:100%;margin-top:18px}
+.x{float:right;background:none;border:0;font-size:26px;cursor:pointer;color:var(--muted)}
+.okmsg{display:none;text-align:center;padding:20px 0}
+.okmsg .big{font-size:48px}
+@media(max-width:700px){.compare{grid-template-columns:1fr}section{padding:52px 0}.hero{padding-top:36px}}
+.vs{max-width:860px;margin:0 auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.vrow{display:grid;grid-template-columns:1.2fr 1fr 1fr;border-bottom:1px solid var(--line)}
+.vrow:last-child{border:0}
+.vrow>div{padding:16px 20px;font-size:15.5px}
+.vrow>div:first-child{color:var(--muted)}
+.vrow .me{color:var(--accent);font-weight:800;background:rgba(255,209,61,.05)}
+.vhead>div{font-family:Manrope,sans-serif;font-weight:600;font-size:14px;color:var(--ink)!important}
+.vhead .me{color:var(--accent)!important}
+@media(max-width:600px){.vrow>div{padding:12px 10px;font-size:13.5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">ALOHA<span>.</span>AI</div><button class="btn" style="padding:10px 18px;font-size:14px" onclick="openForm('Демо обаждане')">Демо обаждане</button></div></header>
+
+<div class="wrap hero">
+  <div class="tag"><b>●</b> Служител по телефона + служител за целия бизнес</div>
+  <h1>Заменете 10 служители едновременно – <em>24/7, за по-малко от една минимална заплата</em> и без осигуровки.</h1>
+  <p class="sub">AI служител, който поема връзката с абсолютно всички ваши клиенти: телефон (входящи и изходящи обаждания), Messenger, Instagram, чат на сайта, имейли и коментари. Решава всякакви казуси, потвърждава поръчки и продава – денонощно, на естествен български и още 89 езика. Всичко в едно за 599 € на месец, само за телефона – от 147 €.</p>
+  <div class="video" id="vsl">
+    <div class="ph">
+      <div class="wave"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.09s"></i><i style="animation-delay:-0.18s"></i><i style="animation-delay:-0.27s"></i><i style="animation-delay:-0.36s"></i><i style="animation-delay:-0.45s"></i><i style="animation-delay:-0.54s"></i><i style="animation-delay:-0.63s"></i><i style="animation-delay:-0.72s"></i><i style="animation-delay:-0.81s"></i><i style="animation-delay:-0.90s"></i><i style="animation-delay:-0.99s"></i><i style="animation-delay:-1.08s"></i><i style="animation-delay:-1.17s"></i><i style="animation-delay:-1.26s"></i><i style="animation-delay:-1.35s"></i><i style="animation-delay:-1.44s"></i><i style="animation-delay:-1.53s"></i><i style="animation-delay:-1.62s"></i><i style="animation-delay:-1.71s"></i><i style="animation-delay:-1.80s"></i><i style="animation-delay:-1.89s"></i></div><div class="play"></div>
+      <b style="font-size:20px">Вижте за 3 минути как работи</b>
+      <p>Истински разговор на AI асистента с клиент, от началото до края</p>
+    </div>
+  </div>
+  <div class="cta-row">
+    <button class="btn" onclick="openForm('Демо обаждане')">📞 Искам демо обаждане</button>
+    <a class="btn alt" href="#paketi">Виж пакетите</a>
+  </div>
+  <p class="small">AI асистентът ще ви се обади и ще разговаря с вас. Безплатно, без обвързване.</p>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Колко ви струва всяко пропуснато обаждане?</h2>
+    <p class="lead">Клиентът, който не ви е стигнал по телефона, не чака. Той звъни на следващия.</p>
+    <div class="compare">
+      <div class="card bad"><h3>😩 Досега</h3><ul>
+        <li>✗ Телефонът звъни, докато работите</li>
+        <li>✗ Пропуснати обаждания вечер и през уикенда</li>
+        <li>✗ Едни и същи въпроси по 50 пъти на ден</li>
+        <li>✗ Служител на заплата само за телефона</li>
+        <li>✗ Роботски менюта, които дразнят клиентите</li>
+      </ul></div>
+      <div class="card good"><h3>😌 С ALOHA.AI</h3><ul>
+        <li>✓ Вдига от първото позвъняване, денонощно</li>
+        <li>✓ Говори като човек, на истински български</li>
+        <li>✓ Знае всичко за продуктите, цените и доставката ви</li>
+        <li>✓ Потвърждава поръчки и предлага допълнителни продукти</li>
+        <li>✓ Вие четете само обобщението на разговора</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Служител или ALOHA.AI?</h2>
+    <p class="lead">Сравнете честно. Всяка заплата е многократно повече.</p>
+    <div class="vs">
+      <div class="vrow vhead"><div></div><div>Служител на телефона</div><div class="me">ALOHA.AI</div></div>
+      <div class="vrow"><div>Цена на месец</div><div>Заплата + осигуровки</div><div class="me">от 147 €</div></div>
+      <div class="vrow"><div>Работно време</div><div>8 часа, 5 дни</div><div class="me">24/7, 365 дни</div></div>
+      <div class="vrow"><div>Болничен, отпуск, напускане</div><div>Да</div><div class="me">Никога</div></div>
+      <div class="vrow"><div>Едновременни разговори</div><div>1</div><div class="me">Много наведнъж</div></div>
+      <div class="vrow"><div>Езици</div><div>1–2</div><div class="me">90 езика</div></div>
+      <div class="vrow"><div>Обучение на нов човек</div><div>Седмици</div><div class="me">До 48 часа</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Защо не като другите AI фирми?</h2>
+    <p class="lead">Досега AI асистент на телефона беше скъп проект за големи фирми. Ето разликата.</p>
+    <div class="compare">
+      <div class="card bad"><h3>❌ Другите</h3><ul>
+        <li>✗ Такса за внедряване от 1 500 до 3 000 €</li>
+        <li>✗ Месечна поддръжка отгоре (около 170 €)</li>
+        <li>✗ Плащате всяка минута разговор отделно</li>
+        <li>✗ Седмици настройка, оферти, срещи</li>
+        <li>✗ Само телефон. Чатът, имейлите и коментарите са отделен проект</li>
+      </ul></div>
+      <div class="card good"><h3>✅ ALOHA.AI</h3><ul>
+        <li>✓ 0 € такса за внедряване</li>
+        <li>✓ Една ясна месечна цена, минутите са включени</li>
+        <li>✓ Работи до 48 часа</li>
+        <li>✓ Без договор, спирате когато решите</li>
+        <li>✓ За първи път всичко на едно място: телефон, чат, имейли, коментари и CRM</li>
+      </ul></div>
+    </div>
+    <p class="small" style="text-align:center;margin-top:16px">Цените на другите са по публично обявени цени на български доставчик на AI гласови агенти, декември 2026, без ДДС.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Звучи така</h2>
+    <p class="lead">Откъс от разговор при потвърждение на поръчка в онлайн магазин</p>
+    <div class="chat">
+      <div class="b a"><small>AI асистент</small>Здравейте, аз съм AI асистентът на магазина и се обаждам във връзка с Вашата поръчка. Удобно ли е за кратичко?</div>
+      <div class="b c"><small>Клиент</small>Да, кажете. Само исках да питам, кога ще пристигне?</div>
+      <div class="b a"><small>AI асистент</small>Ако потвърдим сега, пратката тръгва днес и обикновено пристига за един до два работни дни. До офис на Спиди ли да бъде, както сте избрали?</div>
+      <div class="b c"><small>Клиент</small>Да. А може ли да добавя още нещо?</div>
+      <div class="b a"><small>AI асистент</small>Разбира се! Какво бихте искали да добавите?</div>
+      <div class="b c"><small>Клиент</small>Още едно бурканче от същото, за майка ми.</div>
+      <div class="b a"><small>AI асистент</small>Готово, добавих го и пратката пак тръгва днес. Към него много клиенти взимат и билковия чай със шест билки за запек и хемороиди – помага отвътре навън, докато мехлемът действа отвън. Излиза 5,50 €. Искате ли и него?</div>
+    </div>
+    <div class="cta-row"><button class="btn" onclick="openForm('Демо обаждане')">Чуйте го на живо: демо обаждане</button></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Какво прави вместо вас</h2>
+    <p class="lead">Един асистент, който поема целия телефон на бизнеса</p>
+    <div class="grid">
+      <div class="card"><div class="ico">📥</div><h3>Входящи обаждания</h3><p>Отговаря на всякакви въпроси за продукти, цени, доставка, работно време и връщане.</p></div>
+      <div class="card"><div class="ico">✅</div><h3>Потвърждава поръчки</h3><p>Звъни на новите поръчки, потвърждава адреса и намалява върнатите пратки.</p></div>
+      <div class="card"><div class="ico">💶</div><h3>Продава повече</h3><p>Предлага подходящ допълнителен продукт в правилния момент, без да натиска.</p></div>
+      <div class="card"><div class="ico">📅</div><h3>Записва часове</h3><p>За салони, клиники и сервизи: записва, разсрочва и напомня за часовете.</p></div>
+      <div class="card"><div class="ico">📝</div><h3>Обобщение след всеки разговор</h3><p>Получавате кратко резюме и запис. Знаете всичко, без да сте слушали.</p></div>
+      <div class="card"><div class="ico">🙋</div><h3>Прехвърля към вас</h3><p>Ако клиентът поиска човек или въпросът е специфичен, асистентът ви го прехвърля.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Работи до 48 часа</h2>
+    <p class="lead">Не е нужен програмист. Не е нужно да сменяте номера си.</p>
+    <div class="grid steps">
+      <div class="card"><h3>Давате ни информацията си</h3><p>Сайта, цените, често задаваните въпроси и как досега сте отговаряли на клиентите.</p></div>
+      <div class="card"><h3>Ние го обучаваме</h3><p>Настройваме гласа, поведението и какво точно казва асистентът. Вие одобрявате.</p></div>
+      <div class="card"><h3>Пренасочвате номера</h3><p>Обажданията към вашия номер отиват към асистента. Готово, той вдига.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="paketi" class="alt">
+  <div class="wrap">
+    <h2>Изберете пакет</h2>
+    <p class="lead">Без такса за настройка. Без дългосрочен договор. Цените са без ДДС.</p>
+    <div class="prices">
+      <div class="price">
+        <h3>Старт</h3><p class="for">За малък бизнес и първи стъпки</p>
+        <div class="amount">147 €<span> / месец</span></div>
+        <ul><li>120 минути AI разговори</li><li>1 телефонен номер</li><li>Входящи обаждания</li><li>Обучение по вашата информация</li><li>Обобщение на всеки разговор</li></ul>
+        <button class="btn alt" onclick="openForm('Старт')">Избирам Старт</button>
+      </div>
+      <div class="price hot">
+        <h3>Бизнес</h3><p class="for">За онлайн магазини и активни бизнеси</p>
+        <div class="amount">217 €<span> / месец</span></div>
+        <ul><li>300 минути AI разговори</li><li>Входящи и изходящи обаждания</li><li>Автоматично потвърждение на поръчки</li><li>Предлага допълнителни продукти</li><li>Прехвърляне към човек</li><li>Връзка със сайта ви</li></ul>
+        <button class="btn" onclick="openForm('Бизнес')">Избирам Бизнес</button>
+      </div>
+      <div class="price">
+        <h3>Про</h3><p class="for">За екипи с много обаждания</p>
+        <div class="amount">297 €<span> / месец</span></div>
+        <ul><li>500 минути AI разговори</li><li>До 3 асистента и номера</li><li>Няколко езика</li><li>Интеграция с CRM и поръчки</li><li>Приоритетна поддръжка</li><li>Личен мениджър за настройката</li></ul>
+        <button class="btn alt" onclick="openForm('Про')">Избирам Про</button>
+      </div>
+    </div>
+    <div class="mega"><div class="row">
+        <div>
+          <span class="badge">НАДГРАЖДАНЕ</span>
+          <h3>🚀 Цялостна система „Всичко в едно“</h3>
+          <p class="d">Наемете служител, който работи 24/7, за по-малко от една минимална работна заплата и без осигуровки. Не само телефона: AI екип, който обслужва клиентите ви навсякъде и подрежда всичко на едно място.</p>
+          <div class="amount">599 €<span> / месец</span></div>
+          <p class="small" style="margin-top:6px">По-малко от една минимална работна заплата в България (620,20 €). Без такса за внедряване.</p>
+        </div>
+        <div>
+          <ul>
+            <li>Всичко от пакет Про</li>
+            <li>AI чат бот в Messenger, Instagram и сайта</li>
+            <li>Отговаря на коментари под реклами</li>
+            <li>Отговаря на имейли в стила на вашия екип</li>
+            <li>CRM панел: всички клиенти и разговори на едно място</li>
+            <li>Обучение по вашите стари чатове и разговори</li>
+            <li>Автоматично потвърждение на поръчки и следене на пратки</li>
+          </ul>
+          <button class="btn" style="width:100%;margin-top:18px" onclick="openForm('Цялостна система')">Искам оферта</button>
+        </div>
+      </div></div>
+    <p class="small" style="text-align:center;margin-top:18px">Допълнителни минути: 0,60 € / мин. Плащате едва след като асистентът ви работи и сте доволни.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Въпроси</h2>
+    <details><summary>Наистина ли звучи като човек?</summary><p>Използва най-новите гласови модели с естествена интонация и паузи. Поискайте демо обаждане и преценете сами.</p></details>
+    <details><summary>Ще отговаря ли грешно?</summary><p>Асистентът говори само по информацията, която сте му дали. Когато не знае нещо, не измисля: казва, че ще ви предаде въпроса, или прехвърля към вас.</p></details>
+    <details><summary>Трябва ли да сменя телефонния си номер?</summary><p>Не. Включвате пренасочване на обажданията от вашия номер и клиентите звънят където винаги.</p></details>
+    <details><summary>Мога ли да спра по всяко време?</summary><p>Да. Плащането е месечно и няма дългосрочен договор.</p></details>
+    <details><summary>Как разбирам какво е говорил с клиентите?</summary><p>След всеки разговор получавате обобщение и запис, които виждате в своя панел.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Чуйте го сами. Обаждането е безплатно.</h2>
+      <p class="lead">Оставете телефон и AI асистентът ще ви се обади, за да видите как говори с вашите клиенти.</p>
+      <button class="btn" onclick="openForm('Демо обаждане')">📞 Искам демо обаждане</button>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 ALOHA.AI · Грандмас Мишън ЕООД · hello@grandmasmission.com</footer>
+
+<div class="modal" id="m" onclick="if(event.target===this)closeForm()">
+  <div class="box">
+    <button class="x" onclick="closeForm()">×</button>
+    <div id="formwrap">
+      <h3 id="ft">Демо обаждане</h3>
+      <p class="muted" id="fs">Оставете данните си и ще ви се обадим.</p>
+      <form id="f">
+        <input type="hidden" name="package" id="pkg">
+        <label>Име</label><input name="name" required autocomplete="name">
+        <label>Телефон</label><input name="phone" type="tel" required autocomplete="tel" placeholder="08XX XXX XXX">
+        <label>Имейл</label><input name="email" type="email" autocomplete="email">
+        <label id="bl">С какво се занимава бизнесът ви?</label><input name="business" id="biz" placeholder="напр. салон за красота „Бела“, онлайн магазин за козметика">
+        <label>Приблизително обаждания на ден</label>
+        <select name="calls"><option>до 10</option><option>10–30</option><option>30–100</option><option>над 100</option></select>
+        <button class="btn" type="submit" id="sb">Изпрати</button>
+        <p class="small">С изпращането се съгласявате да се свържем с вас по телефона.</p>
+      </form>
+    </div>
+    <div class="okmsg" id="ok"><div class="big" id="okb">🎉</div><h3 id="okh">Благодарим!</h3><p class="muted" id="okp">Ще се свържем с вас до 24 часа.</p></div>
+  </div>
+</div>
+
+<script>
+var LEAD_URL='https://ziamfqktpbmkdduxciom.supabase.co/functions/v1/bot/alo-lead';
+function openForm(p){document.getElementById('pkg').value=p;document.getElementById('ft').textContent=p==='Демо обаждане'?'Безплатно демо обаждане':'Пакет „'+p+'“';document.getElementById('fs').textContent=p==='Демо обаждане'?'Напишете бизнеса си – AI асистентът ще ви се обади и 1 минута ще говори като служител на ВАШИЯ бизнес.':'Оставете данните си. Ще настроим асистента ви, а плащате едва когато работи.';document.getElementById('formwrap').style.display='';document.getElementById('ok').style.display='none';document.getElementById('m').classList.add('on');try{fbq&&fbq('track','InitiateCheckout',{content_name:p})}catch(e){}}
+function closeForm(){document.getElementById('m').classList.remove('on')}
+function bid(){var k='aloha_bid',v='';try{v=localStorage.getItem(k)||'';if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem(k,v)}}catch(e){}return v}
+function demoUsed(){try{return localStorage.getItem('aloha_demo_done')==='1'}catch(e){return false}}
+function okMsg(icon,h,p){document.getElementById('okb').textContent=icon;document.getElementById('okh').textContent=h;document.getElementById('okp').textContent=p;document.getElementById('formwrap').style.display='none';document.getElementById('ok').style.display='block'}
+var _open=openForm;openForm=function(p){_open(p);var bz=document.getElementById('biz'),bl=document.getElementById('bl');if(p==='Демо обаждане'){bz.required=true;bl.textContent='Името и видът на бизнеса ви – асистентът ще говори като ваш служител';}else{bz.required=false;bl.textContent='С какво се занимава бизнесът ви?';}if(p==='Демо обаждане'&&demoUsed()){okMsg('📞','Вече получихте демо обаждане','Всеки посетител може да чуе по едно демо обаждане от 1 минута. Ако искате асистент за вашия бизнес – изберете пакет по-долу или ни пишете.')}};
+document.getElementById('f').addEventListener('submit',async function(e){e.preventDefault();var b=document.getElementById('sb');b.disabled=true;b.textContent='Изпращане...';var d=Object.fromEntries(new FormData(this));d.page=location.href;d.browser=bid();var demo=d.package==='Демо обаждане';var r=null;try{r=await (await fetch(LEAD_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})).json()}catch(err){}try{fbq&&fbq('track','Lead',{content_name:d.package})}catch(e){}b.disabled=false;b.textContent='Изпрати';this.reset();
+if(!demo){okMsg('🎉','Благодарим!','Ще се свържем с вас до 24 часа.');return}
+var st=r&&r.call;
+if(st==='calling'){try{localStorage.setItem('aloha_demo_done','1')}catch(e){}okMsg('📞','Звъним ви сега!','Вдигнете телефона – AI асистентът ще ви се обади до минута. Демото е 1 минута.')}
+else if(st==='already'){try{localStorage.setItem('aloha_demo_done','1')}catch(e){}okMsg('📞','Вече получихте демо обаждане','Всеки посетител може да чуе по едно демо обаждане от 1 минута. Ще се свържем с вас, ако искате повече.')}
+else if(st==='hours'){okMsg('🌙','Демо обажданията са от 9:00 до 21:00','Запазихме заявката ви. Можете да опитате отново утре между 9:00 и 21:00.')}
+else if(st==='bad_number'){okMsg('⚠️','Демото е само за български мобилни номера','Запазихме заявката ви – ще се свържем с вас до 24 часа.')}
+else{okMsg('🎉','Благодарим!','Получихме заявката ви – ще се свържем с вас до 24 часа.')}
+});
+</script>
+</body>
+</html>
